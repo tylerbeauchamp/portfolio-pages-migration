@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Family Tree</title>
+    <link rel="canonical" href="https://tylerbeauchamp.net/family-tree" />
+    <meta property="og:url" content="https://tylerbeauchamp.net/family-tree" />
+    <meta
+      name="description"
+      content="Explore the Beauchamp, Williams, McGregor and Bogert families through an interactive tree, photographs, maps and four illustrated histories."
+    />
+    <link rel="icon" href="/assets/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Family Tree" />
+    <meta
+      property="og:description"
+      content="Explore the Beauchamp, Williams, McGregor and Bogert families through an interactive tree, photographs, maps and four illustrated histories."
+    />
+    <meta
+      property="og:image"
+      content="https://tylerbeauchamp.net/assets/social/family-tree.png"
+    />
+    <!-- X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Family Tree" />
+    <meta
+      name="twitter:description"
+      content="Explore the Beauchamp, Williams, McGregor and Bogert families through an interactive tree, photographs, maps and four illustrated histories."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tylerbeauchamp.net/assets/social/family-tree.png"
+    />
+    <meta name="theme-color" content="#f8f7f4" />
+    <style>
+      body {
+        margin: 0;
+        background: #f8f7f4;
+        color: #28261f;
+      }
+      main {
+        display: grid;
+        min-height: 100dvh;
+        place-content: center;
+        padding: 0 28px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font:
+          normal 42px Georgia,
+          serif;
+      }
+      p {
+        color: #665f56;
+        margin: 16px auto 26px;
+        font: 16px/1.5 system-ui;
+        max-width: 36ch;
+      }
+      main a {
+        margin: auto;
+        display: block;
+        border-radius: 24px;
+        padding: 12px 22px;
+        color: white;
+        background: #35332c;
+        text-decoration: none;
+        font: 500 15px system-ui;
+      }
+      html:has(#family-tree-app),
+      body:has(#family-tree-app) {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overscroll-behavior: none;
+        overflow: hidden;
+        background: #f8f7f4;
+      }
+      #family-tree-app {
+        /* Reserve the safe area in the outer page, which owns the viewport. */
+        --t: env(safe-area-inset-top, 0px);
+        --b: env(safe-area-inset-bottom, 0px);
+        --l: env(safe-area-inset-left, 0px);
+        --r: env(safe-area-inset-right, 0px);
+        display: block;
+        position: fixed;
+        top: var(--t);
+        left: var(--l);
+        width: calc(100% - var(--l) - var(--r));
+        height: calc(100% - var(--t) - var(--b));
+        height: calc(100dvh - var(--t) - var(--b));
+        border: 0;
+        z-index: 1;
+        background: #f8f7f4;
+      }
+    </style>
+  </head>
+  <body>
+    <template id="preview">
+      <main>
+        <h1>Family Tree</h1>
+        <p>
+          Family Tree only allows embedding on tylerbeauchamp.net. You can open
+          it directly from this preview.
+        </p>
+        <a rel="noreferrer" target="_blank">Open Family Tree ↗</a>
+      </main>
+    </template>
+    <script>
+      (() => {
+        const origin = "https://tylerbeauchamp-family-tree.vercel.app";
+        const frame = document.createElement("iframe");
+        frame.id = "family-tree-app";
+        frame.title = "Family Tree";
+        frame.allow = "fullscreen; clipboard-write";
+        frame.referrerPolicy = "no-referrer";
+        function valid(hash) {
+          return (
+            typeof hash === "string" &&
+            hash.length < 512 &&
+            (!hash ||
+              /^#(?:tree|artifacts|archive|timeline|places|summary)(?:\/[\w.,%~-]+)*$/.test(
+                hash,
+              ))
+          );
+        }
+        function route() {
+          return valid(location.hash) ? location.hash : "";
+        }
+        if (
+          ![
+            "https://tylerbeauchamp.net",
+            "https://www.tylerbeauchamp.net",
+          ].includes(location.origin)
+        ) {
+          const preview = document
+            .querySelector("#preview")
+            .content.cloneNode(true);
+          const link = preview.querySelector("a");
+          const update = () => {
+            link.href = origin + "/" + route();
+          };
+          update();
+          window.addEventListener("hashchange", update);
+          document.body.append(preview);
+          return;
+        }
+        // An iframe already adds to the browser's history. Mirror its route without
+        // adding a second step every time somebody switches views.
+        window.addEventListener("message", (event) => {
+          if (
+            !frame.isConnected ||
+            event.origin !== origin ||
+            event.source !== frame.contentWindow
+          )
+            return;
+          const message = event.data;
+          if (message?.type !== "family-tree:route" || !valid(message.hash))
+            return;
+          if (location.hash !== message.hash)
+            history.replaceState(
+              history.state,
+              "",
+              location.pathname + location.search + message.hash,
+            );
+          if (typeof message.title === "string" && message.title.length < 100)
+            document.title = message.title;
+        });
+        window.addEventListener("hashchange", () => {
+          if (frame.isConnected)
+            frame.contentWindow.postMessage(
+              { type: "family-tree:open", hash: route() },
+              origin,
+            );
+        });
+        frame.addEventListener(
+          "load",
+          () => {
+            if (document.activeElement === document.body)
+              frame.focus({ preventScroll: true });
+          },
+          { once: true },
+        );
+        frame.src = origin + "/" + route();
+        document.body.appendChild(frame);
+      })();
+    </script>
+
+    <noscript
+      ><a href="https://tylerbeauchamp-family-tree.vercel.app/"
+        >Open Family Tree</a
+      ></noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="max-image-preview:large" />
+    <title>Retirement Calculator — Tyler Beauchamp</title>
+    <link rel="canonical" href="https://tylerbeauchamp.net/retirement" />
+    <meta property="og:url" content="https://tylerbeauchamp.net/retirement" />
+    <meta
+      name="description"
+      content="Explore how savings, spending, and retirement age affect how long your money could last."
+    />
+    <link rel="icon" href="/assets/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Retirement Calculator — Tyler Beauchamp"
+    />
+    <meta
+      property="og:description"
+      content="Explore how savings, spending, and retirement age affect how long your money could last."
+    />
+    <meta
+      property="og:image"
+      content="https://tylerbeauchamp.net/assets/social/retirement.png"
+    />
+    <!-- X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Retirement Calculator — Tyler Beauchamp"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore how savings, spending, and retirement age affect how long your money could last."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tylerbeauchamp.net/assets/social/retirement.png"
+    />
+    <style>
+      html:has(#project-retirement),
+      body:has(#project-retirement) {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #ffffff;
+      }
+      #project-retirement {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      (() => {
+        const frame = document.createElement("iframe");
+        frame.id = "project-retirement";
+        frame.title = "Retirement Calculator";
+        frame.allow = "fullscreen; autoplay";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "no-referrer";
+        frame.src =
+          "https://retirement.tylerbeauchamp.net/index.html" +
+          location.search +
+          location.hash;
+        document.body.appendChild(frame);
+      })();
+    </script>
+    <noscript
+      ><a href="https://retirement.tylerbeauchamp.net/index.html"
+        >Open Retirement Calculator</a
+      ></noscript
+    >
+  </body>
+</html>
