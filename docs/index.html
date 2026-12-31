@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://tylerbeauchamp.net/assets/social/home.jpg">
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <noscript><style>video[data-poster] {display:none}</style></noscript>
-    <link rel="stylesheet" href="/assets/portfolio.css">
+    <link rel="stylesheet" href="/assets/portfolio.css?v=architecture">
     <script defer src="/assets/portfolio.js"></script>
   </head>
   <body>
@@ -52,6 +52,64 @@
         </div>
       </header>
       <section id="gallery" class="gallery" aria-label="Selected work">
+        <div class="architecture-row">
+          <a class="feature" data-border="true" href="/architecture/" aria-label="Notre-Dame de Paris, Orbit — Architecture Studies">
+            <div class="video-crop" data-border="true">
+              <div class="fill">
+                <video
+                  src="/assets/videos/notre-dame-orbit.mp4"
+                  loop
+                  preload="none"
+                  poster="/assets/images/notre-dame-orbit.avif"
+                  muted
+                  playsinline
+                ></video>
+                <noscript><img alt="" loading="lazy" src="/assets/images/notre-dame-orbit.avif" /></noscript>
+              </div>
+            </div>
+          </a>
+
+          <a class="feature" data-border="true" href="/architecture/" aria-label="Sagrada Família, Annotations — Architecture Studies">
+            <div class="video-crop" data-border="true">
+              <div class="fill">
+                <video
+                  src="/assets/videos/sagrada-familia-annotations.mp4"
+                  loop
+                  preload="none"
+                  data-poster="/assets/images/sagrada-familia-annotations.avif"
+                  muted
+                  playsinline
+                ></video>
+                <noscript><img alt="" loading="lazy" src="/assets/images/sagrada-familia-annotations.avif" /></noscript>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 · Purple Cascade -->
+          <a
+            aria-label="Purple Cascade — Watch wisteria bloom on Cambridge’s Bridge of Sighs on X"
+            class="feature"
+            data-border="true"
+            href="https://x.com/TylerJBeauchamp/status/2136854331689406849"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="video-crop" data-border="true">
+              <div class="fill">
+                <video
+                  src="/assets/videos/02-purple-cascade.mp4"
+                  loop
+                  preload="none"
+                  data-poster="/assets/images/02-purple-cascade.avif"
+                  muted
+                  playsinline
+                ></video>
+                <noscript><img alt="" loading="lazy" src="/assets/images/02-purple-cascade.avif" /></noscript>
+              </div>
+            </div>
+          </a>
+        </div>
+
         <!-- 01 · Collection -->
         <a
           aria-label="Collection — Explore the art gallery demo on X"
@@ -67,38 +125,15 @@
                 src="/assets/videos/01-collection.mp4"
                 loop
                 preload="none"
-                poster="/assets/images/01-collection.avif"
+                data-poster="/assets/images/01-collection.avif"
                 muted
                 playsinline
               ></video>
+              <noscript><img alt="" loading="lazy" src="/assets/images/01-collection.avif" /></noscript>
             </div>
           </div>
         </a>
-      
-        <!-- 02 · Purple Cascade -->
-        <a
-          aria-label="Purple Cascade — Watch wisteria bloom on Cambridge’s Bridge of Sighs on X"
-          class="feature"
-          data-border="true"
-          href="https://x.com/TylerJBeauchamp/status/2136854331689406849"
-          target="_blank"
-          rel="noopener"
-        >
-          <div class="video-crop" data-border="true">
-            <div class="fill">
-              <video
-                src="/assets/videos/02-purple-cascade.mp4"
-                loop
-                preload="none"
-                data-poster="/assets/images/02-purple-cascade.avif"
-                muted
-                playsinline
-              ></video>
-              <noscript><img alt="" loading="lazy" src="/assets/images/02-purple-cascade.avif" /></noscript>
-            </div>
-          </div>
-        </a>
-      
+
         <!-- 03 · Plain Calendars -->
         <a
           class="feature"
