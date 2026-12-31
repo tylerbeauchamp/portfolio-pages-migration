@@ -164,7 +164,8 @@ details {
 .intro p:first-child span:first-child {
   color: black;
 }
-.intro p + p {
+.intro p + p,
+.scroll-cue a {
   color: #b5b4b3;
 }
 .intro a {
