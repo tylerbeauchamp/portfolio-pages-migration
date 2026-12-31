@@ -88,18 +88,47 @@ if ("IntersectionObserver" in window) {
   clips
     .filter((clip) => clip.dataset.poster)
     .forEach((clip) => posters.observe(clip));
-  // Load only previews close to the viewport. Each clip has a static poster.
-  const player = new IntersectionObserver(
-    (entries) => {
-      for (const item of entries) {
-        if (item.isIntersecting) nearby.add(item.target);
-        else nearby.delete(item.target);
-        updateVideo(item.target);
-      }
-    },
-    { rootMargin: "200px 0px" },
-  );
-  clips.forEach((clip) => player.observe(clip));
+  // The full architecture film opens on blank paper. Wait for the drawing
+  // to be visible so the first scene doesn't play underneath the intro.
+  function watchClips(minimum, rootMargin) {
+    return new IntersectionObserver(
+      (entries) => {
+        for (const item of entries) {
+          if (item.isIntersecting && item.intersectionRatio >= minimum)
+            nearby.add(item.target);
+          else nearby.delete(item.target);
+          updateVideo(item.target);
+        }
+      },
+      { rootMargin, threshold: minimum },
+    );
+  }
+  const player = watchClips(0, "200px 0px");
+  const inView = watchClips(0.5, "0px");
+  for (const clip of clips) {
+    if (!clip.hasAttribute("data-start-in-view")) {
+      player.observe(clip);
+      continue;
+    }
+    // Let the still dissolve into the first few blank frames only once.
+    // If autoplay is unavailable, leave the poster in place.
+    if (clip.poster && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const cover = new Image();
+      cover.alt = "";
+      cover.src = clip.poster;
+      Object.assign(cover.style, {
+        position: "absolute",
+        inset: "0",
+        pointerEvents: "none",
+      });
+      clip.after(cover);
+      clip.addEventListener("playing", () => {
+        const fade = cover.animate([{ opacity: 1 }, { opacity: 0 }], 240);
+        fade.onfinish = fade.oncancel = () => cover.remove();
+      }, { once: true });
+    }
+    inView.observe(clip);
+  }
   const reveal = new IntersectionObserver(
     (entries) => {
       for (const item of entries)
