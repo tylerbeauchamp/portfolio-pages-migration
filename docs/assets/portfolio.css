@@ -223,17 +223,6 @@ details {
   position: relative;
   overflow: visible;
 }
-.architecture-row {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: inherit;
-}
-@media (max-width: 719.98px) {
-  .architecture-row {
-    display: contents;
-  }
-}
 .feature {
   --border-color: #e1ebed;
   aspect-ratio: 1.39108;
